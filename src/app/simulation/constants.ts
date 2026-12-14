@@ -9,7 +9,7 @@ export const SIM_ALPHA         = 0.9;    // desired service level (single-tail)
 export const SIM_USE_FIXED_DEMANDS = true; // true = reproducible (JSON), false = random each run
 
 export const SIM_Z = jStat.normal.inv(SIM_ALPHA, 0, 1); // Z-score from α (single-tail inverse normal)
-export const SIM_SAFETY_STOCK = Math.max(0, Math.round(SIM_Z * SIM_DEMAND_STD_DEV * Math.sqrt(SIM_LEAD_TIME))); 
+export const SIM_SAFETY_STOCK = Math.max(0, Math.round(SIM_Z * SIM_DEMAND_STD_DEV * Math.sqrt(SIM_LEAD_TIME) + SIM_DEMAND_MEAN / 2));
 export const SIM_REORDER_POINT = SIM_DEMAND_MEAN * SIM_LEAD_TIME + SIM_SAFETY_STOCK;
 export const SIM_INITIAL_INVENTORY  = SIM_ORDER_QUANTITY + SIM_SAFETY_STOCK;
 export const SIM_INVENTORY_CAPACITY = SIM_INITIAL_INVENTORY;

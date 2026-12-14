@@ -50,7 +50,7 @@ export function stepIndependent(
 
   let replenishmentOrders = locationState.replenishmentOrders;
   if (orderDeliveryHour === 0 && inventory > reorderPoint && inventory - demand <= reorderPoint) {
-    orderDeliveryHour = hour + leadTime;
+    orderDeliveryHour = hour + leadTime + 1;
     replenishmentOrders++;
   }
 
@@ -85,7 +85,7 @@ export function stepPooled(
 
   let replenishmentOrders = locationState.replenishmentOrders;
   if (orderDeliveryHour === 0 && inventory > hubReorderPoint && inventory - combinedDemand <= hubReorderPoint) {
-    orderDeliveryHour = hour + SIM_LEAD_TIME;
+    orderDeliveryHour = hour + SIM_LEAD_TIME + 1;
     replenishmentOrders++;
   }
 
@@ -131,11 +131,11 @@ export function stepScenario3(
   let replenishmentOrders1 = region1State.replenishmentOrders;
   let replenishmentOrders2 = region2State.replenishmentOrders;
   if (orderDeliveryHour1 === 0 && inventory1 > reorderPointRegion1 && inventory1 - region1Demand <= reorderPointRegion1) {
-    orderDeliveryHour1 = hour + SIM_LEAD_TIME;
+    orderDeliveryHour1 = hour + SIM_LEAD_TIME + 1;
     replenishmentOrders1++;
   }
   if (orderDeliveryHour2 === 0 && inventory2 > reorderPointRegion2 && inventory2 - region2Demand <= reorderPointRegion2) {
-    orderDeliveryHour2 = hour + SIM_LEAD_TIME;
+    orderDeliveryHour2 = hour + SIM_LEAD_TIME + 1;
     replenishmentOrders2++;
   }
 
